@@ -1,1 +1,4 @@
-fastapi>=0.115uvicorn[standard]>=0.30python-multipart>=0.0.9
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+yt-dlp>=2024.1
