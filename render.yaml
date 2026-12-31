@@ -1,0 +1,21 @@
+# Render Blueprint for the TikTok Live Studio streaming server.
+# Deploy: push this repo to GitHub, then in Render choose
+# "New +" -> "Blueprint" -> pick the repo. Render reads this file.
+services:
+  - type: web
+    name: tiktok-live-studio-server
+    env: docker
+    dockerfilePath: server/Dockerfile
+    dockerContext: server
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # Optional: pre-fill stream credentials as Render env vars so the
+      # key never has to be pasted in the studio UI at all.
+      # - key: RTMP_URL
+      #   sync: false
+      # - key: STREAM_KEY
+      #   sync: false
